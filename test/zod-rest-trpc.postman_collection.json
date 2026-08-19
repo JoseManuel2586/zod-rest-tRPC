@@ -1,0 +1,290 @@
+{
+  "info": {
+    "_postman_id": "9c12c0ef-86c7-4b5c-9a2b-202608080001",
+    "name": "API Proyectos - REST y tRPC",
+    "description": "Colección de pruebas para la API de Proyectos con REST, Zod y tRPC.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "proyectoId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "REST",
+      "item": [
+        {
+          "name": "1 - Crear proyecto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const respuesta = pm.response.json();",
+                  "pm.collectionVariables.set('proyectoId', respuesta.id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Proyecto Postman\",\n  \"descripcion\": \"Proyecto creado desde la colección de pruebas\",\n  \"presupuesto\": 5000,\n  \"privado\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/proyectos",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "proyectos"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2 - Listar proyectos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/proyectos?limite=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "proyectos"
+              ],
+              "query": [
+                {
+                  "key": "limite",
+                  "value": "10"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "3 - Buscar proyecto por ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/proyectos/{{proyectoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "proyectos",
+                "{{proyectoId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4 - Actualizar proyecto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"presupuesto\": 7500\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/proyectos/{{proyectoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "proyectos",
+                "{{proyectoId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "5 - Error UUID inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 400', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/proyectos/123",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "proyectos",
+                "123"
+              ]
+            }
+          }
+        },
+        {
+          "name": "6 - Eliminar proyecto",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 204', function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/proyectos/{{proyectoId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "proyectos",
+                "{{proyectoId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "tRPC",
+      "item": [
+        {
+          "name": "7 - tRPC Listar",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/trpc/proyectos.listar?input=%7B%22json%22%3A%7B%22limite%22%3A10%7D%7D",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trpc",
+                "proyectos.listar"
+              ],
+              "query": [
+                {
+                  "key": "input",
+                  "value": "{\"json\":{\"limite\":10}}"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "8 - tRPC Crear",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"json\": {\n    \"nombre\": \"Proyecto tRPC Postman\",\n    \"descripcion\": \"Proyecto creado mediante tRPC desde Postman\",\n    \"presupuesto\": 9000,\n    \"privado\": false\n  }\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/trpc/proyectos.crear",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "trpc",
+                "proyectos.crear"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
